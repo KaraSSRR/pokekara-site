@@ -1,6 +1,6 @@
 # pokekara-site
 
-The official website for **Pokekara Studio** and its first title, **VITALE: Football Career**. It will be served at <https://pokekara.online/>.
+The official website for **Pokekara Studio** and its first title, **VITALE: Football Career**. It is served at <https://pokekara.online/>.
 
 The site:
 
@@ -39,10 +39,10 @@ Use a server rather than opening `index.html` directly from disk, so that direct
 │   │   ├── tokens.css         Design tokens: colours, type scale, spacing, motion
 │   │   ├── base.css           Reset, typography, focus styles, layout primitives
 │   │   ├── components.css     Header, navigation, buttons, status pills, footer
-│   │   ├── home.css           Homepage sections and text-led responsive layouts
+│   │   ├── home.css           Homepage sections and responsive screenshot gallery
 │   │   ├── claude.css         /claude/ case study layout (with its breakpoints)
 │   │   └── responsive.css     Shared breakpoints: header, navigation, footer
-│   ├── js/main.js             Progressive enhancement: mobile menu, journey strip, reveal, scroll-spy
+│   ├── js/main.js             Progressive enhancement: mobile menu, screenshot gallery, reveal, scroll-spy
 │   └── img/og-image.png       Social sharing image (1200×630)
 ├── docs/
 │   └── claude-development-case-study.md   Long-form source copy for /claude/
@@ -56,11 +56,11 @@ Use a server rather than opening `index.html` directly from disk, so that direct
 
 - **Copy.** Page text lives directly in `index.html` and `claude/index.html`. Edit the longer case-study text in `docs/claude-development-case-study.md` first, then update `claude/index.html` to match. Keep founder attribution consistent with `studio/index.html`.
 - **Truthfulness.** Keep the product status accurate ("in active development", "planned for Apple App Store and Google Play"). Do not add metrics, ratings, testimonials, partner logos or launch dates unless they are real and approved.
-- **Homepage story.** The homepage sells VITALE first: hero → product thesis → career journey → mobile experience → built differently → technology & production pipeline (simulation → Unity client ← Blender production) → Built with Claude → players → investors → roadmap → studio. Keep that order product-led.
-- **Public visuals.** Keep the homepage typography-first until genuine, approved gameplay images exist. Do not use generated phone mockups or real football club branding; any future images must be accurately labeled and have verified rights.
+- **Homepage story.** Lead with VITALE: development screenshots → academy week and devlog → illustrative career decision → roadmap → studio and technology → player and partnership contacts. Keep that order product-led.
+- **Public visuals.** The VITALE wordmark and development-build screenshots (week, coach, position) in assets/img are locally compressed WebP copies of the studio’s [public devlog](https://karasr.itch.io/vitale/devlog/1843511/training-and-rest-should-be-career-decisions-not-a-reason-to-close-the-game). Do not use generated phone mockups or real football club branding; any future images must be accurately labeled and have verified rights.
 - **Styling.** Change colours, type and spacing through `assets/css/tokens.css`. Homepage section styles live in `home.css`, case-study styles in `claude.css`, and shared header/nav/footer breakpoints in `responsive.css`.
 - **Fonts.** Barlow (text) and Barlow Condensed (display) load from Google Fonts with `display=swap`, and system fonts are the fallback. Before public launch, consider self-hosting the WOFF2 files under `assets/fonts/`. That removes the third-party request, which also helps with GDPR.
-- **JavaScript.** The site must work with JavaScript disabled. `main.js` only adds the mobile menu, reveal-on-scroll, header state and scroll-spy. Content hidden by the reveal effect is only hidden when the `js` class is present on `<html>`, and is always shown under `prefers-reduced-motion: reduce`.
+- **JavaScript.** The site must work with JavaScript disabled. `main.js` only adds the screenshot viewer, mobile menu, reveal-on-scroll, header state and scroll-spy. Content hidden by the reveal effect is only hidden when the `js` class is present on `<html>`, and is always shown under `prefers-reduced-motion: reduce`.
 - **Paths.** Use relative paths (`assets/...` on the homepage, `../assets/...` in `claude/`) so the site works both on the custom domain and in local preview.
 - **New pages.** Create a folder with an `index.html`, copy the `<head>` and header/footer from `claude/index.html` (nav links there use `../#section`), and add the URL to `sitemap.xml`.
 - **Accessibility.** Keep one `<h1>` per page, keep heading levels in order, keep visible focus styles, and check contrast when changing colours.
@@ -103,7 +103,7 @@ Before you merge changes, check:
 
 - all pages at 320px, 375px, 768px, 1024px, 1440px and 1920px wide, with no horizontal scrolling;
 - the mobile menu opens and closes, closes with Escape, and keeps keyboard focus inside while it is open;
-- the career journey strip scrolls with its arrow buttons and with the keyboard;
+- the career screenshot gallery scrolls with its arrow buttons and with the keyboard;
 - every navigation link, in-page anchor and `mailto:` link works;
 - there are no errors in the browser console;
 - the site still works with JavaScript disabled and with reduced motion enabled;

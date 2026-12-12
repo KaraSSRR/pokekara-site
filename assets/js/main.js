@@ -1,6 +1,7 @@
 /* Pokekara Studio — progressive enhancement only. The site works without this file. */
 (function () {
   "use strict";
+  document.documentElement.classList.add("js");
 
   var header = document.querySelector("[data-header]");
   var toggle = document.querySelector("[data-nav-toggle]");
@@ -37,6 +38,7 @@
       if (e.target.closest("a")) setOpen(false);
     });
 
+    header.querySelector(".brand").addEventListener("click", function () { setOpen(false); });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && header.classList.contains("is-open")) setOpen(false, true);
     });
@@ -107,31 +109,46 @@
   spy("[data-nav] a[href^='#']");
   spy(".toc a[href^='#']");
 
-  /* Career journey strip: previous / next controls */
-  var strip = document.querySelector("[data-strip]");
-  var controls = document.querySelector("[data-strip-controls]");
-  if (strip && controls) {
-    var prev = controls.querySelector("[data-strip-prev]");
-    var nextBtn = controls.querySelector("[data-strip-next]");
-    var step = function () {
-      var card = strip.querySelector("li");
-      return card ? card.getBoundingClientRect().width + 16 : strip.clientWidth * 0.8;
-    };
-    var update = function () {
-      var max = strip.scrollWidth - strip.clientWidth - 2;
-      prev.disabled = strip.scrollLeft <= 2;
-      nextBtn.disabled = strip.scrollLeft >= max;
-    };
-    prev.addEventListener("click", function () {
-      strip.scrollBy({ left: -step(), behavior: reduce ? "auto" : "smooth" });
-    });
-    nextBtn.addEventListener("click", function () {
-      strip.scrollBy({ left: step(), behavior: reduce ? "auto" : "smooth" });
-    });
-    strip.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    controls.hidden = false;
-    update();
+  /* Gallery: every link still opens its own screenshot without JavaScript. */
+  var viewer = document.querySelector("dialog");
+  var shots = Array.from(document.querySelectorAll(".shot"));
+  if (!viewer || !viewer.showModal || !shots.length) return;
+  var image = viewer.querySelector("img");
+  var index = 0;
+  function show(n) {
+    index = (n + shots.length) % shots.length;
+    var shot = shots[index];
+    image.src = shot.href;
+    image.alt = shot.querySelector("img").alt;
+    viewer.querySelector("p").textContent = (index + 1) + " / " + shots.length + " · " + shot.dataset.caption;
   }
-
+  document.querySelectorAll("[data-open]").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+      e.preventDefault();
+      show(Number(link.dataset.open));
+      viewer.showModal();
+    });
+  });
+  viewer.querySelector("[data-close]").onclick = function () { viewer.close(); };
+  viewer.querySelector("[data-prev]").onclick = function () { show(index - 1); };
+  viewer.querySelector("[data-next]").onclick = function () { show(index + 1); };
+  viewer.addEventListener("click", function (e) {
+    if (e.target === viewer) viewer.close();
+  });
+  viewer.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") show(index - 1);
+    if (e.key === "ArrowRight") show(index + 1);
+  });
+  var start;
+  image.addEventListener("touchstart", function (e) {
+    start = e.touches.length === 1 ? e.touches[0] : null;
+  }, { passive: true });
+  image.addEventListener("touchend", function (e) {
+    if (!start || window.visualViewport && window.visualViewport.scale > 1) return;
+    var dx = e.changedTouches[0].clientX - start.clientX;
+    var dy = e.changedTouches[0].clientY - start.clientY;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(index + (dx < 0 ? 1 : -1));
+    start = null;
+  }, { passive: true });
 })();
